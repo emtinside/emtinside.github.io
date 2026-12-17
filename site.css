@@ -33,6 +33,14 @@ a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 b, strong { font-weight: 700; }
 
+/* Home and ping!pang pages: a little extra room below the stage so the
+   page can scroll. */
+body:has(.home, .pp) {
+  overflow-y: auto;
+  min-height: 115vh;
+  padding-bottom: 15vh;
+}
+
 .stage {
   position: relative;
   width: 519px;
@@ -325,22 +333,36 @@ b, strong { font-weight: 700; }
     flex-direction: column;
   }
 
-  .stage > *, .pp-header > * { position: static; }
+  .pp > *, .pp-header > * { position: static; }
 
-  /* home */
-  .home .stickers {
-    order: -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0 -8px 16px;
+  /* home: the Figma "phone-view" frame, a 393 x 852 stage that site.js
+     zooms to the phone's width. Only three stickers are kept. */
+  .stage.home {
+    display: block;
+    width: 393px;
+    height: 852px;
+    min-height: 0;
+    padding: 0;
+    font-size: 12px;
   }
-  .home .sticker { position: relative; left: auto; top: auto; }
-  .home .swatch { order: -2; align-self: flex-end; margin-bottom: 10px; }
-  .home-name { width: auto; font-size: 14px; margin-bottom: 24px; }
-  .home-bio { width: auto; margin-bottom: 32px; }
-  .updates a { grid-template-columns: 76px auto; }
+  .home .s-blue-dog,
+  .home .s-blue-coffee,
+  .home .s-yellow-tomato { display: none; }
+  .home .s-yellow-dog    { --x: 56px;  --y: 109px; }
+  .home .s-yellow-coffee { --x: 230px; --y: 96px; }
+  .home .s-blue-tomato   { --x: 250px; --y: 400px; }
+  .home .swatch { left: 77px; top: 499px; }
+  .home-bio { left: 77px; top: 183px; }
+  .updates { left: 77px; top: 425px; }
+  .updates a { grid-template-columns: 61px auto; }
+  /* The phone design has no name heading; keep it for screen readers. */
+  .home-name {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 
   /* ping!pang shared */
   .pp-header {

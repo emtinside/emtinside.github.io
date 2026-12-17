@@ -8,7 +8,8 @@
   function fit() {
     if (!stage) return;
     if (small.matches) {
-      stage.style.zoom = '';
+      // The home page has its own 393px-wide phone layout; scale it to fit.
+      stage.style.zoom = stage.classList.contains('home') ? window.innerWidth / 393 : '';
       return;
     }
     var s = Math.min(window.innerWidth / 519, window.innerHeight / 369);
@@ -78,6 +79,30 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); piece.click(); }
     });
   });
+
+  // Gallery page: the mouse wheel scrolls the pictures first, and only moves
+  // the page once the last picture is reached. Scrolling back up does the
+  // reverse: the page returns to the top, then the pictures scroll back.
+  var galleryList = document.querySelector('.gallery-page .gallery');
+  if (galleryList) {
+    window.addEventListener('wheel', function (e) {
+      if (small.matches || e.ctrlKey) return;  // stacked layout, or pinch-zoom
+      e.preventDefault();
+      var dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+      var zoom = parseFloat(stage.style.zoom) || 1;
+      var page = document.scrollingElement;
+      if (dy > 0) {
+        var room = (galleryList.scrollHeight - galleryList.clientHeight - galleryList.scrollTop) * zoom;
+        var toGallery = Math.min(dy, Math.max(room, 0));
+        galleryList.scrollTop += toGallery / zoom;
+        page.scrollTop += dy - toGallery;
+      } else if (dy < 0) {
+        var toPage = Math.max(dy, -page.scrollTop);
+        page.scrollTop += toPage;
+        galleryList.scrollTop += (dy - toPage) / zoom;
+      }
+    }, { passive: false });
+  }
 
   // Gallery category filters.
   var gallery = document.querySelector('.gallery');
