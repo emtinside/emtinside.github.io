@@ -1,46 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blue">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>emt's home</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('emt-theme') || 'blue'; } catch (e) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css" />
   <link rel="icon" type="image/png" href="tomato.png" />
 </head>
 <body>
 
-<main class="home-page">
-  <h1>Hi, I'm Emily</h1>
-  <p class="subtitle">a.k.a emtinside</p>
-
-  <div class="bio">
-    <p>I'm pursuing my B.S in Computer Engineering at <a href="https://admissions.purdue.edu/majors/computer-engineering/">Purdue</a> (Spring 2027),
-       with a focus in design of Computer Systems and a minor in Statistics.</p>
-    <p>Recently, I've been exploring roles in hardware engineering
-       for medical applications, specifically health wearables. </p>
-    <p>This summer, I worked at <a href="https://www.stryker.com/us/en/portfolios/medical-surgical-equipment/smart-hospital/clinical-communication.html" target="_blank">
-      Stryker</a> on the Vocera hardware team,
-       experimenting with new tech for the next generation of badges.</p>
-    <p>I've built a few things too!</p>
-    <ul>
-      <li><a href="https://doi.org/10.3389/frai.2026.1857106" target="_blank"> Evaluating LLMs in Aphasia detection and prediction</a></li>
-      <li><a href="404.html">Align: An Earable for Posture Sensing (in works!)</a></li>
-      <li><a href="bibi.html">BiBi the Benchtop Buddy</a></li>
-      <li><a href="heart_rate_sensor.html">IR Heart Rate Monitoring</a></li>
-    </ul>
+<main class="stage home">
+  <div class="stickers" aria-hidden="true">
+    <span class="sticker s-yellow-dog"><span class="sticker-rot"><img src="yellow-dog.png" alt="" /></span></span>
+    <span class="sticker s-blue-tomato"><span class="sticker-rot"><img src="blue-tomato.png" alt="" /></span></span>
+    <span class="sticker s-yellow-coffee"><span class="sticker-rot"><img src="yellow-coffee.png" alt="" /></span></span>
+    <span class="sticker s-blue-dog"><span class="sticker-rot"><img src="blue-dog.png" alt="" /></span></span>
+    <span class="sticker s-blue-coffee"><span class="sticker-rot"><img src="blue-coffee.png" alt="" /></span></span>
+    <span class="sticker s-yellow-tomato"><span class="sticker-rot"><img src="yellow-tomato.png" alt="" /></span></span>
   </div>
 
-  <div class="btn-row">
-    <a class="btn" href="https://github.com/emtinside" target="_blank">GitHub</a>
-    <a class="btn" href="Resume.pdf" target="_blank">Resume</a>
-    <a class="btn" href="https://www.linkedin.com/in/emily-tumacder" target="_blank">LinkedIn</a>
-    <a class="btn" href="ceramics.html">Ceramics</a>
+  <button class="swatch" type="button" aria-label="Change colors"></button>
+
+  <h1 class="home-name">EMILY TUMACDER<br />a.k.a emt</h1>
+
+  <div class="home-bio">
+    <p>Hi! I’m Emily. I’m finishing up my bachelor’s in <a href="https://admissions.purdue.edu/majors/computer-engineering/" target="_blank" rel="noopener"><b>Computer Engineering</b></a> at Purdue, with a minor in statistics.</p>
+    <p>I’ll be at <a href="https://www.ul.com/" target="_blank" rel="noopener"><b>UL Solutions</b></a> in the SF bay area post-grad. I recently interned at <a href="https://www.stryker.com/us/en/endoscopy.html"><b>Stryker Endoscopy</b></a> on the Vocera hardware R&amp;D team. Previous to that, I was working on electrical continuous improvement at <a href="https://www.kimberly-clark.com/"><b>Kimberly Clark</b></a>.</p>
+    <p>Find me on <a href="https://www.linkedin.com/in/emily-tumacder" target="_blank" rel="noopener"><b>LinkedIn</b></a>, <a href="https://github.com/emtinside" target="_blank" rel="noopener"><b>GitHub</b></a>, or email me at <a href="mailto:emilytmdr@gmail.com">emilytmdr@gmail.com</a></p>
   </div>
 
-  <img src="tomato.png" alt="decorative" class="deco-img" />
+  <ul class="updates">
+    <li><a href="ceramics.html"><span>1.2027</span><span><span class="update-title">forming ping!pang</span><span class="arrow">↗</span></span></a></li>
+    <li><a href="https://github.com/emtinside/align" target="_blank" rel="noopener"><span>8.2026</span><span><span class="update-title">building align</span><span class="arrow">↗</span></span></a></li>
+    <li><a href="https://doi.org/10.3389/frai.2026.1857106" target="_blank" rel="noopener"><span>6.2026</span><span><span class="update-title">published in frai</span><span class="arrow">↗</span></span></a></li>
+  </ul>
 </main>
 
+<script src="site.js"></script>
 </body>
 </html>

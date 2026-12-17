@@ -1,96 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="blue">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>emt's clay</title>
+  <title>ping!pang gallery</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('emt-theme') || 'blue'; } catch (e) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css" />
   <link rel="icon" type="image/png" href="tomato.png" />
 </head>
 <body>
 
-<main class="ceramics-page">
-  <a class="nav-home" href="index.html" title="Home"></a>
+<main class="stage pp gallery-page">
+  <header class="pp-header">
+    <a class="pp-logo" href="ceramics.html" aria-label="Back to home"><img src="pingpang.png" alt="ping!pang" /></a>
+    <button class="sound" type="button" aria-pressed="true" aria-label="Clink sounds"><span class="sound-icon"></span></button>
+    <button class="swatch" type="button" aria-label="Change colors"></button>
+    <nav>
+      <ul class="pp-nav">
+        <li><a href="ceramics-about.html">about</a></li>
+        <li><a href="ceramics.html" aria-current="page">gallery</a></li>
+        <li><a href="ceramics-contact.html">contact</a></li>
+        <li><a href="ceramics-faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <h2>Ceramics</h2>
+  <ul class="filters" aria-label="Filter pieces">
+    <li><button type="button" data-filter="all" aria-pressed="true">All</button></li>
+    <li><button type="button" data-filter="mugs" aria-pressed="false">Mugs &amp; Cups</button></li>
+    <li><button type="button" data-filter="bowls" aria-pressed="false">Bowls</button></li>
+    <li><button type="button" data-filter="plates" aria-pressed="false">Plates</button></li>
+    <li><button type="button" data-filter="kitchenware" aria-pressed="false">Kitchenware</button></li>
+    <li><button type="button" data-filter="experimental" aria-pressed="false">Experimental</button></li>
+  </ul>
 
-  <div class="gallery-grid">
-    
-    <div class="gallery-item">
-      <img src="bowl_glazed.jpg" alt="cool bowl glaze"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">gloss black with some blue, or yellow on top?</span>
-        <span class="piece-date">07.2026</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="mug.jpg" alt="flower mug"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">mug with a daisy, for daisy!</span>
-        <span class="piece-date">07.2026</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="garlic_jar.jpg" alt="garlic jar"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">jar for my garlic</span>
-        <span class="piece-date">07.2026</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="teapot_glazed.jpg" alt="finished teapot"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">gloss black under a pink</span>
-        <span class="piece-date">07.2026</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="bowls.jpg" alt="some bowls, teapot"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">bowls</span>
-        <span class="piece-date">06.2026</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="smiski.jpg" alt="smiski"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">little smiski dude</span>
-        <span class="piece-date">06.2026</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="teapot.jpg" alt="cat teapot and gingko teapot"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">teapots</span>
-        <span class="piece-date">11.2025</span>
-      </div>
-    </div>
-
-    <div class="gallery-item">
-      <img src="jars.jpg" alt="small jars with my pets on them!"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">pet jars</span>
-        <span class="piece-date">11.2025</span>
-      </div>
-    </div>
-    
-    <div class="gallery-item">
-      <img src="man.jpg" alt="ancient dude on a horse"/>
-      <div class="gallery-overlay">
-        <span class="piece-name">funny guy i saw a museum</span>
-        <span class="piece-date">10.2025</span>
-      </div>
-    </div>
-  </div>
+  <ul class="gallery">
+    <li class="piece" data-category="mugs">
+      <div class="piece-photo"><div class="piece-crop crop-mug"><img src="daisy-mug.png" alt="pink mug with a daisy" /></div></div>
+      <div class="piece-name">Daisy Mug</div>
+      <div class="piece-price">$10.00</div>
+    </li>
+    <li class="piece" data-category="kitchenware">
+      <div class="piece-photo"><div class="piece-crop crop-teapot"><img src="small-teapot.png" alt="small dark blue teapot" /></div></div>
+      <div class="piece-name">Small Teapot</div>
+      <div class="piece-price">$10.00</div>
+    </li>
+    <li class="piece" data-category="kitchenware">
+      <div class="piece-photo"><div class="piece-crop crop-garlic"><img src="garlic-jar.png" alt="pink garlic jar" /></div></div>
+      <div class="piece-name">Garlic Jar</div>
+      <div class="piece-price">$10.00</div>
+    </li>
+    <li class="piece" data-category="bowls">
+      <div class="piece-photo"><div class="piece-crop crop-bowl"><img src="ceramic-bowl.png" alt="dark blue glazed bowl" /></div></div>
+      <div class="piece-name">Ceramic Bowl</div>
+      <div class="piece-price">$10.00</div>
+    </li>
+    <li class="piece" data-category="bowls">
+      <div class="piece-photo"><div class="piece-crop crop-bowl"><img src="ceramic-bowl.png" alt="dark blue glazed bowl" /></div></div>
+      <div class="piece-name">Ceramic Bowl</div>
+      <div class="piece-price">Sold</div>
+    </li>
+    <li class="piece" data-category="kitchenware">
+      <div class="piece-photo"><div class="piece-crop crop-teapot"><img src="small-teapot.png" alt="small dark blue teapot" /></div></div>
+      <div class="piece-name">Small Teapot</div>
+      <div class="piece-price">$10.00</div>
+    </li>
+  </ul>
 </main>
 
+<script src="site.js"></script>
 </body>
 </html>

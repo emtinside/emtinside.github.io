@@ -1,0 +1,382 @@
+/* Styles for the home page and the ping!pang ceramics pages.
+   Each page is a 519 x 369 "stage" laid out in design coordinates;
+   site.js zooms the stage to fill the window. Below 600px wide the
+   stage falls back to a stacked, scrolling layout. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink: #ecbab3;
+  --butter: #fce08b;
+  --slate: #53667c;
+  --poo: #342725;
+}
+
+html[data-theme="blue"] { --bg: var(--slate); --swatch: var(--poo); }
+html[data-theme="poo"],
+html:not([data-theme]) { --bg: var(--poo); --swatch: var(--slate); }
+
+html, body { background: var(--bg); transition: background-color 0.25s; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  line-height: normal;
+  color: var(--pink);
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+b, strong { font-weight: 700; }
+
+.stage {
+  position: relative;
+  width: 519px;
+  height: 369px;
+  flex: none;
+}
+
+/* ─── THEME SWATCH ─────────────────────────────────── */
+.swatch {
+  position: absolute;
+  width: 18px;
+  height: 16px;
+  border: none;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: background-color 0.25s, transform 0.15s;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch:focus-visible { outline: 1px solid var(--pink); outline-offset: 2px; }
+
+/* ─── STICKERS (rotated, cropped decorations) ──────── */
+.sticker {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--bw);
+  height: var(--bh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.sticker-rot {
+  flex: none;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  transform: rotate(var(--r, 0deg)) scaleY(var(--fy, 1));
+}
+.sticker-rot img {
+  position: absolute;
+  max-width: none;
+  left: var(--il, 0);
+  top: var(--it, 0);
+  width: var(--iw, 100%);
+  height: var(--ih, 100%);
+  object-fit: cover;
+}
+
+.s-yellow-dog    { --x: 38px;  --y: 44px;  --bw: 69px;      --bh: 74px;      --w: 69px;      --h: 74px;      --iw: 160.87%; --ih: 100%;    --il: -13.04%; }
+.s-blue-dog      { --x: 385px; --y: 38px;  --bw: 90.538px;  --bh: 89.51px;   --w: 67.821px;  --h: 65.34px;   --r: -152.04deg; --fy: -1; --iw: 145.12%; --ih: 100.42%; --il: -14.63%; --it: -0.21%; }
+.s-yellow-tomato { --x: 30px;  --y: 190px; --bw: 84.222px;  --bh: 84.222px;  --w: 66px;      --h: 66px;      --r: -19.47deg; --iw: 163.46%; --ih: 109.68%; --il: -30.13%; }
+.s-blue-tomato   { --x: 143px; --y: 37px;  --bw: 93.647px;  --bh: 91.338px;  --w: 70.811px;  --h: 64.274px;  --r: 30.54deg;  --iw: 136.92%; --ih: 100.56%; --il: -20%; --it: -0.28%; }
+.s-blue-coffee   { --x: 124px; --y: 118px; --bw: 140.636px; --bh: 133.695px; --w: 117.317px; --h: 78.211px;  --r: -37.79deg; }
+.s-yellow-coffee { --x: 265px; --y: 30px;  --bw: 106.664px; --bh: 100.184px; --w: 89px;      --h: 59px;      --r: 36.21deg; }
+
+/* ─── HOME ─────────────────────────────────────────── */
+.home .swatch { left: 490px; top: 14px; }
+
+.home-name {
+  position: absolute;
+  left: 48px;
+  top: 126px;
+  width: 158px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.home-bio {
+  position: absolute;
+  left: 260px;
+  top: 143px;
+  width: 239px;
+}
+.home-bio p + p { margin-top: 1lh; }
+
+.updates {
+  position: absolute;
+  left: 48px;
+  top: 295px;
+  list-style: none;
+}
+.updates li + li { margin-top: -1px; }
+.updates a { display: grid; grid-template-columns: 64px auto; }
+.updates a:hover { text-decoration: none; }
+.updates a:hover .update-title { text-decoration: underline; }
+.updates .arrow { color: var(--butter); }
+
+/* ─── PING!PANG (ceramics) SHARED ──────────────────── */
+.pp-logo {
+  position: absolute;
+  left: 25px;
+  top: 13px;
+  width: 102px;
+  height: 74px;
+  overflow: hidden;
+}
+.pp-logo img {
+  position: absolute;
+  left: -8.82%;
+  top: 0;
+  width: 108.82%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.pp-header .swatch { left: 228px; top: 32px; }
+
+/* Clink sound toggle (gallery). The icon files are used as masks so they
+   take the theme's swatch colour, as in the design. */
+.sound {
+  position: absolute;
+  left: 195px;
+  top: 30px;
+  width: 20px;
+  height: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s;
+}
+.sound:hover { transform: scale(1.12); }
+.sound:focus-visible { outline: 1px solid var(--pink); outline-offset: 2px; }
+.sound-icon {
+  width: 18.6649px;
+  height: 13.7833px;
+  background: var(--swatch);
+  transition: background-color 0.25s;
+  -webkit-mask: url('volume-on.svg') center / contain no-repeat;
+          mask: url('volume-on.svg') center / contain no-repeat;
+}
+.sound[aria-pressed="false"] .sound-icon {
+  width: 19.5px;
+  height: 13.6667px;
+  -webkit-mask-image: url('volume-off.svg');
+          mask-image: url('volume-off.svg');
+}
+
+.pp-nav {
+  position: absolute;
+  left: 260px;
+  top: 32px;
+  display: flex;
+  gap: 1px;
+  list-style: none;
+  font-weight: 700;
+  text-align: center;
+}
+.pp-nav a { display: block; width: 58px; }
+.pp-nav a[aria-current="page"] { color: var(--butter); }
+
+.pp-title {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  width: 100%;
+  padding-left: 1px;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ─── GALLERY ──────────────────────────────────────── */
+.filters {
+  position: absolute;
+  left: 37px;
+  top: 108px;
+  list-style: none;
+}
+.filters li + li { margin-top: 25px; }
+.filters button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 0 0 2px;
+  white-space: nowrap;
+}
+.filters button:hover { text-decoration: underline; }
+.filters button[aria-pressed="true"] { padding-left: 0; font-weight: 700; }
+
+.gallery {
+  position: absolute;
+  left: 168px;
+  top: 76px;
+  width: 332px;
+  bottom: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(2, 166px);
+  grid-auto-rows: 109px;
+  row-gap: 3px;
+  align-content: start;
+  list-style: none;
+  text-align: center;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery[data-empty]::after {
+  content: "nothing here yet!";
+  grid-column: 1 / -1;
+  padding-top: 32px;
+}
+
+.piece[hidden] { display: none; }
+.piece { cursor: pointer; outline: none; }
+.piece:focus-visible .piece-crop { outline: 1px solid var(--pink); outline-offset: 2px; }
+.piece.clinked .piece-crop { animation: clink 0.35s ease; }
+@keyframes clink {
+  0%   { transform: translateY(-3px) rotate(-2deg); }
+  30%  { transform: translateY(-3px) rotate(4deg); }
+  60%  { transform: translateY(-3px) rotate(-4deg); }
+  100% { transform: translateY(-3px) rotate(-2deg); }
+}
+.piece-photo {
+  height: 79px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.piece-crop {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 9px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+.piece:hover .piece-crop { transform: translateY(-3px) rotate(-2deg); }
+.piece-crop img {
+  position: absolute;
+  max-width: none;
+  left: var(--il);
+  top: var(--it);
+  width: var(--iw);
+  height: var(--ih);
+}
+.piece-name { font-weight: 700; }
+
+.crop-mug    { --w: 127px; --h: 79px; --iw: 95.29%;  --ih: 169%;    --il: 2.35%;   --it: -24%; }
+.crop-teapot { --w: 101px; --h: 68px; --iw: 115.03%; --ih: 204%;    --il: -7.51%;  --it: -41.5%; }
+.crop-garlic { --w: 127px; --h: 79px; --iw: 69.92%;  --ih: 124%;    --il: 15.04%;  --it: -1.5%; }
+.crop-bowl   { --w: 94px;  --h: 58px; --iw: 120.42%; --ih: 258.75%; --il: -13.23%; --it: -72.06%; }
+
+/* ─── FAQ / ABOUT / CONTACT ────────────────────────── */
+.faq .pp-title { font-size: 15px; }
+.about .pp-title { font-size: 18px; }
+
+.faq-list {
+  position: absolute;
+  left: 60px;
+  top: 135px;
+  width: 400px;
+}
+.faq-list dt { font-weight: 700; margin-bottom: 7px; }
+.faq-list dd { margin-bottom: 17px; }
+
+.about-text {
+  position: absolute;
+  left: 58px;
+  top: 142px;
+  width: 400px;
+}
+.about-text p + p { margin-top: 1lh; }
+
+.contact-list {
+  position: absolute;
+  left: 45px;
+  top: 293px;
+  display: grid;
+  grid-template-columns: 118px auto;
+  row-gap: 7px;
+}
+.contact-list dt { font-weight: 700; }
+
+/* ─── SMALL SCREENS: stacked layout ────────────────── */
+@media (max-width: 600px) {
+  body { display: block; overflow: auto; font-size: 14px; }
+
+  .stage {
+    width: auto;
+    height: auto;
+    min-height: 100vh;
+    padding: 24px 24px 48px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage > *, .pp-header > * { position: static; }
+
+  /* home */
+  .home .stickers {
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -8px 16px;
+  }
+  .home .sticker { position: relative; left: auto; top: auto; }
+  .home .swatch { order: -2; align-self: flex-end; margin-bottom: 10px; }
+  .home-name { width: auto; font-size: 14px; margin-bottom: 24px; }
+  .home-bio { width: auto; margin-bottom: 32px; }
+  .updates a { grid-template-columns: 76px auto; }
+
+  /* ping!pang shared */
+  .pp-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .pp-header > .pp-logo { position: relative; flex: none; margin-right: auto; }
+  .pp-header nav { flex-basis: 100%; }
+  .pp-nav { position: static; gap: 20px; }
+  .pp-nav a { width: auto; }
+  .pp-title { width: auto; padding: 0; margin-bottom: 20px; }
+  .faq-list, .about-text, .contact-list { width: auto; }
+  .contact-list { margin-top: auto; padding-top: 48px; }
+
+  /* gallery */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 24px;
+  }
+  .filters li + li { margin-top: 0; }
+  .gallery {
+    width: auto;
+    overflow: visible;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
