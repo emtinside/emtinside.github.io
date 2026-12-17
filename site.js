@@ -8,8 +8,8 @@
   function fit() {
     if (!stage) return;
     if (small.matches) {
-      // The home page has its own 393px-wide phone layout; scale it to fit.
-      stage.style.zoom = stage.classList.contains('home') ? window.innerWidth / 393 : '';
+      // Phones get their own real-size layouts (see site.css); no zooming.
+      stage.style.zoom = '';
       return;
     }
     var s = Math.min(window.innerWidth / 519, window.innerHeight / 369);

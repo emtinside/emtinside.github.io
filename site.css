@@ -335,26 +335,77 @@ body:has(.home, .pp) {
 
   .pp > *, .pp-header > * { position: static; }
 
-  /* home: the Figma "phone-view" frame, a 393 x 852 stage that site.js
-     zooms to the phone's width. Only three stickers are kept. */
+  /* home: the Figma "phone-view" frame (393 wide): 20px text with 44px side
+     margins. On narrower phones the margins shrink first and the text
+     never drops below 16px. Everything flows, so the page scrolls when the
+     text runs longer than the screen. Only three stickers are kept. */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body:has(.home) { min-height: 0; padding-bottom: 0; }
   .stage.home {
-    display: block;
-    width: 393px;
-    height: 852px;
-    min-height: 0;
-    padding: 0;
-    font-size: 12px;
+    --pad: clamp(20px, 11.2vw, 44px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "dog    coffee"
+      "bio    bio"
+      "upd    upd"
+      "swatch swatch";
+    align-content: start;
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding: 69px var(--pad) 32px;
+    font-size: clamp(16px, 5.1vw, 20px);
+    line-height: normal;
   }
+  .home .stickers { display: contents; }
+  .home .sticker { position: relative; left: auto; top: auto; }
   .home .s-blue-dog,
   .home .s-blue-coffee,
   .home .s-yellow-tomato { display: none; }
-  .home .s-yellow-dog    { --x: 56px;  --y: 109px; }
-  .home .s-yellow-coffee { --x: 230px; --y: 96px; }
-  .home .s-blue-tomato   { --x: 250px; --y: 400px; }
-  .home .swatch { left: 77px; top: 499px; }
-  .home-bio { left: 77px; top: 183px; }
-  .updates { left: 77px; top: 425px; }
-  .updates a { grid-template-columns: 61px auto; }
+  .home .s-yellow-dog {
+    grid-area: dog;
+    --bw: 87px; --bh: 94px; --w: 87px; --h: 94px;
+    margin: 10px 0 0 calc(18px - var(--pad));
+  }
+  .home .s-yellow-coffee {
+    grid-area: coffee;
+    --bw: 134.583px; --bh: 126.512px; --w: 112.088px; --h: 74.726px;
+    margin-right: calc(7px - var(--pad));
+  }
+  /* The tomato sits beside the last bio paragraph, behind the text. */
+  .home .s-blue-tomato {
+    grid-area: bio;
+    justify-self: end;
+    align-self: end;
+    --bw: 118.273px; --bh: 115.357px; --w: 89.432px; --h: 81.176px;
+    margin: 0 -12px min(12px, calc(12px - (393px - 100vw) * 0.6)) 0;
+  }
+  .home .swatch {
+    grid-area: swatch;
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 35px;
+    height: 35px;
+    margin-top: 107px;
+  }
+  .home-bio {
+    grid-area: bio;
+    position: relative;
+    z-index: 1;
+    width: auto;
+    left: auto;
+    top: auto;
+    margin: -31px 7px 0 0;
+  }
+  .home-bio p:last-child { padding-right: 4em; }
+  .updates { grid-area: upd; position: static; white-space: nowrap; margin-top: 57px; }
+  .updates li + li { margin-top: 1.4em; }
+  .updates a { grid-template-columns: 5.4em auto; }
+  .updates .arrow { margin-left: 0.5em; }
   /* The phone design has no name heading; keep it for screen readers. */
   .home-name {
     width: 1px;
