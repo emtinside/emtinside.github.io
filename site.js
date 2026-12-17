@@ -29,7 +29,9 @@
 
   // Clicking a ceramic plays one of three clinks, each time at a slightly
   // different pitch and volume so no two clicks sound quite the same.
-  var clinks = ['glass-clink.mp3', 'metal-clink.mp3', 'ring-clink.mp3'].map(function (src) {
+  // Only pages with ceramics load the sounds.
+  var clinkFiles = document.querySelector('.piece') ? ['glass-clink.mp3', 'metal-clink.mp3', 'ring-clink.mp3'] : [];
+  var clinks = clinkFiles.map(function (src) {
     var a = new Audio(src);
     a.preload = 'auto';
     return a;
